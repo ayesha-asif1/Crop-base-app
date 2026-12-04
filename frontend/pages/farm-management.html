@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Management | Zarai Dost</title>
+
+    <link rel="stylesheet" href="../css/farm-management.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div>
+                    <h2>Zarai Dost</h2>
+                    <span>Farm Management</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-tractor"></i>
+                    <span>My Farms</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-leaf"></i>
+                    <span>Crop Management</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-droplet"></i>
+                    <span>Irrigation Logs</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-flask"></i>
+                    <span>Fertilizer Records</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Reminders</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>Weather</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="fas fa-circle-info"></i>
+                <span>Zarai Dost v1.0</span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1>Farm Dashboard</h1>
+                    <p>Manage your farms and monitor your agricultural activities.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="notification-btn" aria-label="Notifications">
+                        <i class="far fa-bell"></i>
+                    </button>
+
+                    <div class="profile">
+                        <div class="profile-avatar">FA</div>
+                        <div class="profile-info">
+                            <h4>Farmer Account</h4>
+                            <span>Punjab, Pakistan</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome to Your Farm Dashboard!</h2>
+                    <p>Keep track of your farms, crops, irrigation and daily activities.</p>
+                </div>
+
+                <button class="primary-btn" id="addFarmBtn">
+                    <i class="fas fa-plus"></i>
+                    Add New Farm
+                </button>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <div>
+                        <p>Total Farms</p>
+                        <h2 id="totalFarms">0</h2>
+                        <span>Registered farms</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div>
+                        <p>Active Crops</p>
+                        <h2 id="activeCrops">0</h2>
+                        <span>Currently growing</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <div>
+                        <p>Irrigation Logs</p>
+                        <h2 id="irrigationLogs">0</h2>
+                        <span>Total recorded activities</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <p>Upcoming Reminders</p>
+                        <h2 id="upcomingReminders">0</h2>
+                        <span>Pending tasks</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Farms Section -->
+            <section class="content-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>My Farms</h2>
+                        <p>Overview of your registered farms.</p>
+                    </div>
+
+                    <button class="secondary-btn" id="viewAllFarmsBtn">
+                        View All
+                    </button>
+                </div>
+
+                <div class="farm-grid" id="farmGrid">
+
+                    <div class="empty-state">
+                        <i class="fas fa-tractor"></i>
+                        <h3>No Farms Added Yet</h3>
+                        <p>Add your first farm to start managing your agricultural activities.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Lower Dashboard -->
+            <section class="lower-grid">
+
+                <!-- Recent Activities -->
+                <div class="panel">
+                    <div class="section-header">
+                        <div>
+                            <h2>Recent Activities</h2>
+                            <p>Your latest farm activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-list" id="activityList">
+                        <div class="empty-message">
+                            No activities recorded yet.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reminders -->
+                <div class="panel">
+                    <div class="section-header">
+                        <div>
+                            <h2>Upcoming Reminders</h2>
+                            <p>Tasks that need your attention.</p>
+                        </div>
+                    </div>
+
+                    <div class="reminder-list" id="reminderList">
+                        <div class="empty-message">
+                            No upcoming reminders.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Zarai Dost. Supporting smarter agriculture in Punjab.</p>
+            </footer>
+
+        </main>
+
+    </div>
+<script src="../js/farm-management.js"></script>
+</body>
+</html>
